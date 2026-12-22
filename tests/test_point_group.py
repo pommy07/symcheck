@@ -12,6 +12,8 @@ from symcheck.point_group import detect_point_group
         ("xef4.xyz", "D4h"),
         ("allene.xyz", "D2d"),
         ("co2.xyz", "Dinfh"),
+        ("ch4.xyz", "Td"),
+        ("sf6.xyz", "Oh"),
     ],
 )
 def test_starter_point_groups(filename: str, expected_group: str):

@@ -12,6 +12,8 @@ from symcheck.io import read_xyz
 		("xef4.xyz", 5),
 		("allene.xyz", 7),
 		("co2.xyz", 3),
+		("ch4.xyz", 5),
+		("sf6.xyz", 7)
 	],
 )
 

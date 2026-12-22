@@ -13,6 +13,8 @@ from symcheck.inertia import classify_rotor, principal_axes
 		("xef4.xyz", "symmetric"),
 		("allene.xyz", "symmetric"),
 		("co2.xyz", "linear"),
+		("ch4.xyz", "spherical"),
+		("sf6.xyz", "spherical")
 	],
 )
 

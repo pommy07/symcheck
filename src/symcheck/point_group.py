@@ -66,7 +66,15 @@ def detect_point_group(
         return "Dinfh" if has_inv else "Cinfv"
 
     if rotor == "spherical":
-        raise NotImplementedError("Spherical tops (Td, Oh, Ih) come next.")
+        if has_inv:
+            c4_found = any(
+                is_symmetry_operation(
+                    symbols, centered, rotation_matrix(axes[:, i], np.pi / 2.0), tol=tol
+                )
+                for i in range(3)
+            )
+            return "Oh" if c4_found else "Ih"
+        return "Td"
 
     if rotor == "symmetric":
         ia, ib, ic = moments

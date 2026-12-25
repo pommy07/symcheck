@@ -151,3 +151,43 @@ def detect_point_group(
     ):
         return f"S{2*n}"
     return f"C{n}"
+
+def list_symmetry_operations(
+    symbols: list[str], coords: np.ndarray, tol: float = 1e-2
+ ) -> list[str]:
+    """Return a summary list of key symmetry operations detected."""
+    centered = shift_to_com(symbols, coords)
+    moments, axes = principal_axes(symbols, coords)
+    rotor = classify_rotor(moments)
+    ops = ["E"]
+
+    if is_symmetry_operation(symbols, centered, inversion_matrix(), tol=tol):
+        ops.append("i")
+
+    if rotor == "linear":
+        ops.append("Cinf")
+        if "i" in ops:
+            ops.append("sigma_h")
+        return ops
+    
+    if rotor == "spherical":
+        if any(
+            is_symmetry_operation(
+                symbols, centered, rotation_matrix(axes[:, i], np.pi/2.0), tol=tol
+            )
+            for i in range(3)
+        ):
+            ops.append("C4 (x3)")
+        ops.append("C3 (multiple)")
+        return ops
+
+    for idx in range(3):
+        axis = axes[:, idx]
+        for order in (6,4,3,2):
+            if is_symmetry_operation(
+                symbols, centered, rotation_matrix(axis, 2.0 * np.pi / order), tol=tol
+            ):
+                ops.append(f"C{order} (axis {idx + 1})")
+                break
+
+    return ops

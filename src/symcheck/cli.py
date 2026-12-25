@@ -2,7 +2,7 @@ import argparse
 from pathlib import Path 
 from symcheck.inertia import classify_rotor, principal_axes
 from symcheck.io import read_xyz
-from symcheck.point_group import detect_point_group
+from symcheck.point_group import detect_point_group, list_symmetry_operations
 
 def main () -> None:
     parser = argparse.ArgumentParser(
@@ -14,6 +14,9 @@ def main () -> None:
         "-t", "--tol", type=float, default=1e-2, help="Symmetry distance tolerance in Angstroms(default:0.01)"
     )
     parser.add_argument("-v", "--verbose", action="store_true", help="Show rotor type and principal moments of inertia"
+    )
+    parser.add_argument(
+        "--list-ops", action="store_true", help="List detected symmetry operations"
     )
     args = parser.parse_args()
 
@@ -28,5 +31,8 @@ def main () -> None:
         print(f" Rotor: {rotor}")
         print(f" Moments: {moments[0]:.4f}, {moments[1]:.4f}, {moments[2]:.4f}")
 
+    if args.list_ops:
+        ops = list_symmetry_operations(symbols, coords, tol=args.tol)
+        print(f"  Ops:   {', '.join(ops)}")
 if __name__ == "__main__":
     main ()
